@@ -6,6 +6,7 @@ import {
   FormField,
   FormItem,
   FormLabel,
+  FormMessage,
 } from "@/components/ui/form";
 
 import { Input } from "@/components/ui/input";
@@ -123,9 +124,11 @@ export default function EducationForm({
               onClick={() =>
                 append({
                   degree: "",
+                  school: "",
+                  city: "",
+                  state: "",
                   startDate: "",
                   endDate: "",
-                  school: "",
                 })
               }
             >
@@ -213,14 +216,19 @@ function EducationItems({ id, form, index, remove }: EducationProps) {
           name={`educations.${index}.startDate`}
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Start date</FormLabel>
+              <FormLabel>Start Year</FormLabel>
               <FormControl>
                 <Input
                   {...field}
-                  type="date"
+                  type="number"
+                  min={1900}
+                  max={2100}
+                  step={1}
+                  placeholder="2021"
                   value={(field.value as string) || ""}
                 />
               </FormControl>
+              <FormMessage />
             </FormItem>
           )}
         />
@@ -229,14 +237,55 @@ function EducationItems({ id, form, index, remove }: EducationProps) {
           name={`educations.${index}.endDate`}
           render={({ field }) => (
             <FormItem>
-              <FormLabel>End date</FormLabel>
+              <FormLabel>End Year</FormLabel>
               <FormControl>
                 <Input
                   {...field}
-                  type="date"
+                  type="number"
+                  min={1900}
+                  max={2100}
+                  step={1}
+                  placeholder="2025"
                   value={(field.value as string) || ""}
                 />
               </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+      </div>
+      <div className="grid grid-cols-2 gap-3">
+        <FormField
+          control={form.control}
+          name={`educations.${index}.city`}
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>City</FormLabel>
+              <FormControl>
+                <Input
+                  {...field}
+                  placeholder="City"
+                  value={(field.value as string) || ""}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name={`educations.${index}.state`}
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>State</FormLabel>
+              <FormControl>
+                <Input
+                  {...field}
+                  placeholder="State"
+                  value={(field.value as string) || ""}
+                />
+              </FormControl>
+              <FormMessage />
             </FormItem>
           )}
         />

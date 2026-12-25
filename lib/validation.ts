@@ -10,6 +10,12 @@ export const optionalUrlString = z
   .url("Must be a valid URL")
   .optional()
   .or(z.literal(""));
+export const optionalYearString = z
+  .string()
+  .trim()
+  .regex(/^\d{4}$/, "Enter a valid 4-digit year")
+  .optional()
+  .or(z.literal(""));
 
 export const generalInfoSchema = z.object({
   title: optionalShortString,
@@ -32,6 +38,9 @@ export const personalInfoSchema = z.object({
   country: optionalShortString,
   phone: optionalShortString,
   email: z.string().trim().max(320).email("Must be a valid email").optional().or(z.literal("")),
+  linkedin: optionalUrlString,
+  github: optionalUrlString,
+  website: optionalUrlString,
 });
 
 export type personalInfoType = z.infer<typeof personalInfoSchema>;
@@ -61,8 +70,10 @@ export const educationSchema = z.object({
       z.object({
         degree: optionalShortString,
         school: optionalShortString,
-        startDate: optionalShortString,
-        endDate: optionalShortString,
+        city: optionalShortString,
+        state: optionalShortString,
+        startDate: optionalYearString,
+        endDate: optionalYearString,
       }),
     )
     .max(50)

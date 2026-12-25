@@ -7,6 +7,26 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+export function formatResumeYear(value?: string) {
+  if (!value) return undefined;
+
+  const parsed = new Date(value);
+
+  if (isNaN(parsed.getTime())) return undefined;
+
+  return String(parsed.getUTCFullYear());
+}
+
+export function parseResumeYear(year?: string) {
+  if (!year) return undefined;
+
+  const match = /^(\d{4})$/.exec(year.trim());
+
+  if (!match) return undefined;
+
+  return new Date(Date.UTC(Number(match[1]), 0, 1));
+}
+
 export function fileReplacer(key: unknown, value: unknown) {
   return value instanceof File
     ? {
@@ -35,6 +55,9 @@ export function mapToResumeValues(data: ResumeServerData): ResumeValues {
 
     phone: data.phone || undefined,
     email: data.email || undefined,
+    linkedin: data.linkedin || undefined,
+    github: data.github || undefined,
+    website: data.website || undefined,
 
     workexp: data.workExperiences.map((exp) => ({
       position: exp.position || undefined,
@@ -49,9 +72,11 @@ export function mapToResumeValues(data: ResumeServerData): ResumeValues {
     educations: data.educations.map((edu) => ({
       degree: edu.degree || undefined,
       school: edu.school || undefined,
+      city: edu.city || undefined,
+      state: edu.state || undefined,
 
-      startDate: edu.startDate?.toISOString().split("T")[0],
-      endDate: edu.endDate?.toISOString().split("T")[0],
+      startDate: formatResumeYear(edu.startDate?.toISOString()),
+      endDate: formatResumeYear(edu.endDate?.toISOString()),
     })),
 
     skills: data.skills.map((skill) => ({

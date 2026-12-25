@@ -1,6 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
+import { parseResumeYear } from "@/lib/utils";
 import { resumeSchema, ResumeValues } from "@/lib/validation";
 import { auth } from "@clerk/nextjs/server";
 import { del, put } from "@vercel/blob";
@@ -96,12 +97,8 @@ export async function saveResume(values: ResumeValues) {
           create:
             educations?.map((edu) => ({
               ...edu,
-              startDate: edu.startDate
-                ? new Date(edu.startDate)
-                : undefined,
-              endDate: edu.endDate
-                ? new Date(edu.endDate)
-                : undefined,
+              startDate: parseResumeYear(edu.startDate),
+              endDate: parseResumeYear(edu.endDate),
             })) ?? [],
         },
 

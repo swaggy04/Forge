@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "resumes" ADD COLUMN IF NOT EXISTS "linkedin" TEXT;
+ALTER TABLE "resumes" ADD COLUMN IF NOT EXISTS "github" TEXT;
+ALTER TABLE "resumes" ADD COLUMN IF NOT EXISTS "website" TEXT;

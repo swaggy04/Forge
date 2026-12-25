@@ -27,6 +27,9 @@ model Resume {
   country         String?
   phone           String?
   email           String?
+  linkedin        String?
+  github          String?
+  website         String?
 
   skills          Skill[]
 
@@ -63,6 +66,8 @@ model Education {
 
   degree    String?
   school    String?
+  city      String?
+  state     String?
 
   startDate DateTime?
   endDate   DateTime?
