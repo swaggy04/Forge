@@ -78,7 +78,7 @@ export default function ProjectForm({ resumeData, setResumeData }: EditorFormPro
         className="
               rounded-3xl
               border
-              border-slate-200
+              border-[#E5DDD3]
               bg-white
               p-8
               shadow-sm
@@ -157,21 +157,21 @@ function ProjectItem({ id, form, index, remove }: ProjectItemProps) {
         space-y-6
         rounded-2xl
         border
-        border-slate-200
+        border-[#E5DDD3]
         bg-white
         p-6
         shadow-sm
         transition-all
         hover:shadow-md
         `,
-        isDragging && "relative z-50 cursor-grabbing border-slate-300 shadow-2xl",
+        isDragging && "relative z-50 cursor-grabbing border-[#D8CEC2] shadow-2xl",
       )}
     >
       <div className="flex items-center justify-between border-b pb-4">
         <div>
-          <h3 className="font-semibold text-slate-900">Project {index + 1}</h3>
+          <h3 className="font-semibold text-[#1C1C1A]">Project {index + 1}</h3>
 
-          <p className="text-sm text-slate-500">Showcase your best work</p>
+          <p className="text-sm text-[#6A655F]">Showcase your best work</p>
         </div>
 
         <GripHorizontal
@@ -180,8 +180,8 @@ function ProjectItem({ id, form, index, remove }: ProjectItemProps) {
           className="
             size-5
             cursor-grab
-            text-slate-400
-            hover:text-slate-700
+            text-[#8A837B]
+            hover:text-[#44423E]
           "
         />
       </div>
@@ -201,7 +201,7 @@ function ProjectItem({ id, form, index, remove }: ProjectItemProps) {
                 className="
                   h-11
                   rounded-xl
-                  border-slate-200
+                  border-[#E5DDD3]
                   bg-slate-50
                   focus:bg-white
                 "
@@ -242,7 +242,7 @@ function ProjectItem({ id, form, index, remove }: ProjectItemProps) {
                   className="
                     h-11
                     rounded-xl
-                    border-slate-200
+                    border-[#E5DDD3]
                     bg-slate-50
                     focus:bg-white
                   "
@@ -267,7 +267,7 @@ function ProjectItem({ id, form, index, remove }: ProjectItemProps) {
                   className="
                     h-11
                     rounded-xl
-                    border-slate-200
+                    border-[#E5DDD3]
                     bg-slate-50
                     focus:bg-white
                   "
@@ -300,7 +300,7 @@ function ProjectItem({ id, form, index, remove }: ProjectItemProps) {
                 className="
                   min-h-[140px]
                   rounded-xl
-                  border-slate-200
+                  border-[#E5DDD3]
                   bg-slate-50
                   resize-none
                   focus:bg-white

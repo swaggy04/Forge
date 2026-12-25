@@ -83,7 +83,7 @@ export default function WorkExpForm({ resumeData, setResumeData }: EditorFormPro
         className="
               rounded-3xl
               border
-              border-slate-200
+              border-[#E5DDD3]
               bg-white
               p-8
               shadow-sm
@@ -156,13 +156,13 @@ function WorkeExperienceItem({ id, form, index, remove }: workExperienceProps) {
         `space-y-6
         rounded-2xl
         border
-       border-slate-200
+       border-[#E5DDD3]
        bg-white
       p-6
       shadow-sm
       transition-all
       hover:shadow-md`,
-        isDragging && "relative z-50 cursor-grabbing border-slate-300 shadow-2xl",
+        isDragging && "relative z-50 cursor-grabbing border-[#D8CEC2] shadow-2xl",
       )}
       ref={setNodeRef}
       style={{
@@ -172,9 +172,9 @@ function WorkeExperienceItem({ id, form, index, remove }: workExperienceProps) {
     >
       <div className="flex items-center justify-between border-b pb-4">
         <div>
-          <h3 className="font-semibold text-slate-900">Work Experience {index + 1}</h3>
+          <h3 className="font-semibold text-[#1C1C1A]">Work Experience {index + 1}</h3>
 
-          <p className="text-sm text-slate-500">Position details and achievements</p>
+          <p className="text-sm text-[#6A655F]">Position details and achievements</p>
         </div>
         <GripHorizontal
           {...attributes}
@@ -182,9 +182,9 @@ function WorkeExperienceItem({ id, form, index, remove }: workExperienceProps) {
           className="
                     size-5
                     cursor-grab
-                    text-slate-400
+                    text-[#8A837B]
                     transition-colors
-                    hover:text-slate-700
+                    hover:text-[#44423E]
                   "
         />
       </div>
@@ -207,7 +207,7 @@ function WorkeExperienceItem({ id, form, index, remove }: workExperienceProps) {
                 className="
                           h-11
                           rounded-xl
-                          border-slate-200
+                          border-[#E5DDD3]
                           bg-slate-50
                           focus:bg-white
                         "
@@ -230,7 +230,7 @@ function WorkeExperienceItem({ id, form, index, remove }: workExperienceProps) {
                 className="
                             h-11
                             rounded-xl
-                            border-slate-200
+                            border-[#E5DDD3]
                             bg-slate-50
                             focus:bg-white
                           "
@@ -254,7 +254,7 @@ function WorkeExperienceItem({ id, form, index, remove }: workExperienceProps) {
                   className="
                               h-11
                               rounded-xl
-                              border-slate-200
+                              border-[#E5DDD3]
                               bg-slate-50
                               focus:bg-white
                             "
@@ -277,7 +277,7 @@ function WorkeExperienceItem({ id, form, index, remove }: workExperienceProps) {
                   className="
                               h-11
                               rounded-xl
-                              border-slate-200
+                              border-[#E5DDD3]
                               bg-slate-50
                               focus:bg-white
                             "
@@ -301,7 +301,7 @@ function WorkeExperienceItem({ id, form, index, remove }: workExperienceProps) {
                 className="
                           min-h-[140px]
                           rounded-xl
-                          border-slate-200
+                          border-[#E5DDD3]
                           bg-slate-50
                           resize-none
                           focus:bg-white

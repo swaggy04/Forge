@@ -51,12 +51,12 @@ export default function GenerateWorkExpButton({
         onClick={() => setShowInputDialog(true)}
         className="
           rounded-xl
-          border-slate-200
+          border-[#E5DDD3]
           bg-white
-          text-slate-700
+          text-[#44423E]
           shadow-sm
           hover:bg-slate-50
-          hover:border-slate-300
+          hover:border-[#D8CEC2]
           hover:shadow-md
           transition-all
         "
@@ -126,7 +126,7 @@ function InputDialog({
           overflow-hidden
           rounded-2xl
           border
-          border-slate-200
+          border-[#E5DDD3]
           bg-white
           shadow-xl
         "
@@ -146,7 +146,7 @@ function InputDialog({
             AI Work Experience Assistant
           </DialogTitle>
 
-          <DialogDescription className="mt-2 text-sm text-slate-500">
+          <DialogDescription className="mt-2 text-sm text-[#6A655F]">
             Turn rough notes into ATS-friendly resume bullet points.
           </DialogDescription>
         </DialogHeader>
@@ -161,7 +161,7 @@ function InputDialog({
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-sm font-medium text-slate-700">
+                  <FormLabel className="text-sm font-medium text-[#44423E]">
                     What did you do in this role?
                   </FormLabel>
 
@@ -173,7 +173,7 @@ function InputDialog({
                       className="
                         min-h-[160px]
                         rounded-xl
-                        border-slate-200
+                        border-[#E5DDD3]
                         bg-slate-50
                         resize-none
                         px-4
@@ -184,7 +184,7 @@ function InputDialog({
                         focus:border-slate-400
                         focus:bg-white
                         focus:ring-2
-                        focus:ring-slate-200
+                        focus:ring-[#E5DDD3]
                       "
                       placeholder={`Frontend Developer at XYZ
 

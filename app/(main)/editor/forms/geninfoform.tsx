@@ -43,9 +43,9 @@ export default function GenInfoForm({
 
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="rounded-3xl border bg-white/80 backdrop-blur-sm p-8 shadow-sm">
+      <div className="rounded-3xl border bg-[#FFFEFD] p-8 shadow-sm">
         <div className="mb-8 text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900">
+          <h2 className="text-3xl font-bold tracking-tight text-[#1C1C1A]">
             General info
           </h2>
           <p className="text-sm text-muted-foreground">
@@ -67,12 +67,12 @@ export default function GenInfoForm({
                       className="
                                   h-11
                                   rounded-xl
-                                  border-slate-200
+                                  border-[#E5DDD3]
                                   bg-white
                                   transition-all
-                                  focus:border-slate-900
+                                  focus:border-[#1C1C1A]
                                   focus:ring-2
-                                  focus:ring-slate-200
+                                  focus:ring-[#E5DDD3]
                                 "
                       placeholder="My cool resume"
                     />
@@ -93,12 +93,12 @@ export default function GenInfoForm({
                       className="
                                 h-11
                                 rounded-xl
-                                border-slate-200
+                                border-[#E5DDD3]
                                 bg-white
                                 transition-all
-                                focus:border-slate-900
+                                focus:border-[#1C1C1A]
                                 focus:ring-2
-                                focus:ring-slate-200
+                                focus:ring-[#E5DDD3]
                                 "
                       placeholder="A brief description of your project"
                     />
