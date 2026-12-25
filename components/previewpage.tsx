@@ -3,28 +3,12 @@
 import useDimensions from "@/hooks/usedimension";
 import { cn } from "@/lib/utils";
 import { ResumeValues } from "@/lib/validation";
-import Image from "next/image";
 import { useEffect, useMemo, useRef } from "react";
-import { boolean } from "zod";
 import { formatDate } from "date-fns";
 
 /////////printing feat/////////
 
 const A4_WIDTH = 794;
-const A4_HEIGHT = 1123;
-
-const SPACING = {
-  section: "space-y-3",
-  item: "space-y-1",
-};
-
-const FONT = {
-  heading: "text-base font-bold",
-  title: "text-[28px] font-bold leading-tight",
-  subtitle: "text-lg font-medium",
-  body: "text-[12px] leading-[1.45]",
-  small: "text-[11px]",
-};
 
 interface PreviewPageProps {
   resumeData: ResumeValues;
@@ -102,7 +86,8 @@ function PersonelInfoHeader({ resumeData }: ResumeSectionProp) {
   return (
     <div className="flex items-start gap-5">
       {photoSrc && (
-        <Image src={photoSrc} width={88} height={88} alt="Profile" className="aspect-square object-cover" />
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={photoSrc} width={88} height={88} alt="Profile" className="aspect-square object-cover" />
       )}
 
       <div className="space-y-2.5">
@@ -149,7 +134,7 @@ function SummarySection({ resumeData }: ResumeSectionProp) {
 function WorkExpSection({ resumeData }: ResumeSectionProp) {
   const { workexp } = resumeData;
 
-  const workExpNotEmpty = workexp?.filter((exp) => Object.values(exp).filter(boolean).length > 0);
+  const workExpNotEmpty = workexp?.filter((exp) => Object.values(exp).filter(Boolean).length > 0);
 
   if (!workExpNotEmpty?.length) return null;
 
@@ -187,7 +172,7 @@ function WorkExpSection({ resumeData }: ResumeSectionProp) {
 function EducationSection({ resumeData }: ResumeSectionProp) {
   const { educations } = resumeData;
 
-  const educationNotEmpty = educations?.filter((edu) => Object.values(edu).filter(boolean).length > 0);
+  const educationNotEmpty = educations?.filter((edu) => Object.values(edu).filter(Boolean).length > 0);
 
   if (!educationNotEmpty?.length) return null;
 

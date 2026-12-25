@@ -9,8 +9,6 @@ import path from "node:path";
 export async function saveResume(values: ResumeValues) {
   const { id } = values;
 
-  console.log("received", values);
-
   const {
     photo,
     workexp,
@@ -40,12 +38,9 @@ export async function saveResume(values: ResumeValues) {
   }
 
   let newPhotoUrl: string | null | undefined = undefined;
+  const oldPhotoUrl = existingResume?.photoUrl;
 
   if (photo) {
-    if (existingResume?.photoUrl) {
-      await del(existingResume.photoUrl);
-    }
-
     const blob = await put(
       `resume_photos/${Date.now()}${path.extname(photo.name)}`,
       photo,
@@ -56,19 +51,16 @@ export async function saveResume(values: ResumeValues) {
 
     newPhotoUrl = blob.url;
   } else if (photo === null) {
-    if (existingResume?.photoUrl) {
-      await del(existingResume.photoUrl);
-    }
-
     newPhotoUrl = null;
   }
 
   // ========================= UPDATE =========================
 
   if (id) {
-    return prisma.resume.update({
+    const updated = await prisma.resume.update({
       where: {
         id,
+        userId,
       },
       data: {
         ...resumevalues,
@@ -128,11 +120,21 @@ export async function saveResume(values: ResumeValues) {
         updatedAt: new Date(),
       },
     });
+
+    if (oldPhotoUrl && newPhotoUrl !== undefined) {
+      try {
+        await del(oldPhotoUrl);
+      } catch {
+        // Best-effort cleanup; DB state is already consistent.
+      }
+    }
+
+    return updated;
   }
 
   // ========================= CREATE =========================
 
-  return prisma.resume.create({
+  const created = await prisma.resume.create({
     data: {
       ...resumevalues,
 
@@ -187,4 +189,14 @@ export async function saveResume(values: ResumeValues) {
       },
     },
   });
+
+  if (oldPhotoUrl && newPhotoUrl !== undefined) {
+    try {
+      await del(oldPhotoUrl);
+    } catch {
+      // Best-effort cleanup; DB state is already consistent.
+    }
+  }
+
+  return created;
 }

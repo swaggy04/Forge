@@ -32,14 +32,14 @@ export default function SkillForm({ resumeData, setResumeData }: EditorFormProps
 
       const values = form.getValues();
 
-      setResumeData({
-        ...resumeData,
+      setResumeData((prev) => ({
+        ...prev,
         skills: values.skills ?? [],
-      });
+      }));
     });
 
     return unsubscribe;
-  }, [form, resumeData, setResumeData]);
+  }, [form, setResumeData]);
 
   const { fields, append, remove } = useFieldArray({
     control: form.control,

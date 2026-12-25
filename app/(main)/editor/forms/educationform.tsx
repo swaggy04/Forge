@@ -54,13 +54,13 @@ export default function EducationForm({
     const { unsubscribe } = form.watch(async (values) => {
       const isValid = await form.trigger();
       if (!isValid) return;
-      setResumeData({
-        ...resumeData,
+      setResumeData((prev) => ({
+        ...prev,
         educations: values.educations?.filter((edu) => edu !== undefined) || [],
-      });
+      }));
     });
     return unsubscribe;
-  }, [form, resumeData, setResumeData]);
+  }, [form, setResumeData]);
 
   const { fields, append, remove, move } = useFieldArray({
     control: form.control,

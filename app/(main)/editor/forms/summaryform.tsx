@@ -29,14 +29,14 @@ export default function SummaryForm({
 
       if (!isValid) return;
 
-      setResumeData({
-        ...resumeData,
+      setResumeData((prev) => ({
+        ...prev,
         ...values,
-      });
+      }));
     });
 
     return unsubscribe;
-  }, [form, resumeData, setResumeData]);
+  }, [form, setResumeData]);
 
   return (
     <div className="mx-auto max-w-3xl">

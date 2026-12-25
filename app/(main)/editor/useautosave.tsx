@@ -3,7 +3,6 @@ import { useToast } from "@/hooks/usetoast";
 import { ResumeValues } from "@/lib/validation";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { resume } from "react-dom/server";
 import { saveResume } from "./actions";
 import { Button } from "@/components/ui/button";
 import { fileReplacer } from "@/lib/utils";
@@ -100,6 +99,7 @@ export default function useAutoSaveResume(resumeData: ResumeValues) {
     isSaving,
 
     hasUnsavedChanges:
-      JSON.stringify(resumeData) !== JSON.stringify(lastSavedData),
+      JSON.stringify(resumeData, fileReplacer) !==
+      JSON.stringify(lastSavedData, fileReplacer),
   };
 }

@@ -1,6 +1,7 @@
 "use server";
 
 import { ai } from "@/lib/gemini";
+import { auth } from "@clerk/nextjs/server";
 import {
   generateProjectSecSchema,
   GenerateProjectSecValues,
@@ -10,7 +11,25 @@ import {
   GenerateWorkExpValues,
 } from "@/lib/validation";
 
+const lastAiCallByUser = new Map<string, number>();
+const AI_COOLDOWN_MS = process.env.NODE_ENV === "test" ? 0 : 3000;
+
+async function requireUser() {
+  const { userId } = await auth();
+  if (!userId) {
+    throw new Error("User is not authenticated");
+  }
+  const now = Date.now();
+  const last = lastAiCallByUser.get(userId) ?? 0;
+  if (now - last < AI_COOLDOWN_MS) {
+    throw new Error("Please wait a few seconds before generating again.");
+  }
+  lastAiCallByUser.set(userId, now);
+  return userId;
+}
+
 export async function generateSummary(input: GenerateSummaryValues) {
+  await requireUser();
   const { jobTitle, workexp, educations, skills } = generateSummarySchema.parse(input);
 
   if (!jobTitle && !workexp?.length && !educations?.length && !skills?.length) {
@@ -57,7 +76,7 @@ Duration: ${edu.startDate || "N/A"} to ${edu.endDate || "N/A"}
 }
 
 Skills:
-${skills?.join(", ") || "N/A"}
+${skills?.map((skill) => skill.name).filter(Boolean).join(", ") || "N/A"}
 `;
 
   for (let attempt = 1; attempt <= 3; attempt++) {
@@ -89,6 +108,7 @@ ${skills?.join(", ") || "N/A"}
 }
 
 export async function generateWorkExp(input: GenerateWorkExpValues) {
+  await requireUser();
   const { description } = generateWorkExpSchema.parse(input);
 
   const systemMessage = `
@@ -142,6 +162,7 @@ ${description}
 }
 
 export async function generateProjectDescription(input: GenerateProjectSecValues) {
+  await requireUser();
   const { title, technologies } = generateProjectSecSchema.parse(input);
 
   const systemMessage = `

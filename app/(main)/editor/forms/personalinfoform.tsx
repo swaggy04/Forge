@@ -45,14 +45,14 @@ export default function PersonalInfoForm({
 
   useEffect(() => {
     const subscription = form.watch((values) => {
-      setResumeData({
-        ...resumeData,
+      setResumeData((prev) => ({
+        ...prev,
         ...values,
-      });
+      }));
     });
 
     return () => subscription.unsubscribe();
-  }, [form, resumeData, setResumeData]);
+  }, [form, setResumeData]);
 
   const photoInputRef = useRef<HTMLInputElement>(null);
 

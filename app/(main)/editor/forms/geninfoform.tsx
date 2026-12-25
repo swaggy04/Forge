@@ -33,10 +33,13 @@ export default function GenInfoForm({
     const { unsubscribe } = form.watch(async (values) => {
       const isValid = await form.trigger();
       if (!isValid) return;
-      setResumeData({ ...resumeData, ...values });
+      setResumeData((prev) => ({
+        ...prev,
+        ...values,
+      }));
     });
     return unsubscribe;
-  }, [form, resumeData, setResumeData]);
+  }, [form, setResumeData]);
 
   return (
     <div className="mx-auto max-w-3xl">

@@ -1,9 +1,18 @@
 import { z } from "zod";
 
-export const optionalString = z.string().trim().optional().or(z.literal(""));
+export const optionalString = z.string().trim().max(2000).optional().or(z.literal(""));
+export const optionalShortString = z.string().trim().max(200).optional().or(z.literal(""));
+export const optionalLongString = z.string().trim().max(5000).optional().or(z.literal(""));
+export const optionalUrlString = z
+  .string()
+  .trim()
+  .max(500)
+  .url("Must be a valid URL")
+  .optional()
+  .or(z.literal(""));
 
 export const generalInfoSchema = z.object({
-  title: optionalString,
+  title: optionalShortString,
   description: optionalString,
 });
 
@@ -16,13 +25,13 @@ export const personalInfoSchema = z.object({
     .optional()
     .refine((file) => !file || file.type.startsWith("image/"), "must be an image file")
     .refine((file) => !file || file.size <= 1024 * 1024 * 4, "file must be less than 4mb"),
-  firstName: optionalString,
-  lastName: optionalString,
-  jobTitle: optionalString,
-  city: optionalString,
-  country: optionalString,
-  phone: optionalString,
-  email: optionalString,
+  firstName: optionalShortString,
+  lastName: optionalShortString,
+  jobTitle: optionalShortString,
+  city: optionalShortString,
+  country: optionalShortString,
+  phone: optionalShortString,
+  email: z.string().trim().max(320).email("Must be a valid email").optional().or(z.literal("")),
 });
 
 export type personalInfoType = z.infer<typeof personalInfoSchema>;
@@ -31,13 +40,14 @@ export const workExperienceSchema = z.object({
   workexp: z
     .array(
       z.object({
-        position: optionalString,
-        company: optionalString,
-        description: optionalString,
-        startDate: optionalString,
-        endDate: optionalString,
+        position: optionalShortString,
+        company: optionalShortString,
+        description: optionalLongString,
+        startDate: optionalShortString,
+        endDate: optionalShortString,
       }),
     )
+    .max(50)
     .optional(),
 });
 
@@ -49,12 +59,13 @@ export const educationSchema = z.object({
   educations: z
     .array(
       z.object({
-        degree: optionalString,
-        school: optionalString,
-        startDate: optionalString,
-        endDate: optionalString,
+        degree: optionalShortString,
+        school: optionalShortString,
+        startDate: optionalShortString,
+        endDate: optionalShortString,
       }),
     )
+    .max(50)
     .optional(),
 });
 
@@ -75,15 +86,15 @@ export const skillCategoryEnum = z.enum([
 export const skillSchema = z.object({
   skills: z.array(
     z.object({
-      name: z.string().trim().min(1, "Skill is required"),
+      name: z.string().trim().min(1, "Skill is required").max(100),
       category: skillCategoryEnum,
     })
-  ).optional(),
+  ).max(200).optional(),
 });
 export type skillType = z.infer<typeof skillSchema>;
 
 export const summarySchema = z.object({
-  summary: optionalString,
+  summary: optionalLongString,
 });
 
 export type summaryType = z.infer<typeof summarySchema>;
@@ -92,11 +103,11 @@ export const projectSchema = z.object({
   projects: z
     .array(
       z.object({
-        title: optionalString,
-        description: optionalString,
+        title: optionalShortString,
+        description: optionalLongString,
         technologies: optionalString,
-        githubUrl: optionalString,
-        liveUrl: optionalString,
+        githubUrl: optionalUrlString,
+        liveUrl: optionalUrlString,
       }),
     )
     .optional(),
