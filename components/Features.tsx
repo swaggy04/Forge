@@ -7,21 +7,21 @@ import {
 const features = [
   {
     icon: LayoutTemplate,
-    title: "One Great Template",
+    title: "One great template",
     description:
-      "No endless choices or confusing customization. Start with a thoughtfully designed resume format built for clarity and professionalism.",
+      "No endless theme picker. Start with a clean, professional layout that keeps the focus on your experience.",
   },
   {
     icon: FileCheck,
-    title: "ATS-Friendly",
+    title: "ATS-friendly structure",
     description:
-      "Structured layouts and clean formatting help your resume pass automated screening systems.",
+      "Clear sections and simple formatting make your resume easy to scan for recruiters and applicant tracking systems.",
   },
   {
     icon: Eye,
-    title: "Real-Time Preview",
+    title: "Real-time preview",
     description:
-      "See your resume update instantly as you write, making editing faster and more intuitive.",
+      "See every change instantly as you write, so what you edit is exactly what you export.",
   },
 ];
 
@@ -29,10 +29,11 @@ export default function Features() {
   return (
     <section className="border-t py-24">
       <div className="text-center mb-16">
-        <h2 className="font-serif text-4xl md:text-5xl">
-          Everything You Need.
+        <p className="text-xs uppercase tracking-[0.3em] text-neutral-500">Why Forge</p>
+        <h2 className="mt-5 font-serif text-4xl md:text-5xl text-[#1C1C1A]">
+          Everything you need.
           <br />
-          Nothing You Don&apos;t
+          Nothing you don&apos;t.
         </h2>
       </div>
 

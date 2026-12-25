@@ -1,72 +1,52 @@
+import { auth } from "@clerk/nextjs/server";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import Navbar from "@/app/(main)/resume/navbar";
+import AboutSection from "@/components/AboutSection";
+import Footer from "@/components/Footer";
 
-import { FileText, LayoutTemplate, ShieldCheck } from "lucide-react";
-
-export default function AboutSection() {
-  const features = [
-    {
-      icon: FileText,
-      title: "Built for Clarity",
-      description:
-        "Every template is designed with readability first, helping recruiters focus on your experience instead of distracting layouts.",
-    },
-    {
-      icon: LayoutTemplate,
-      title: "Thoughtfully Designed",
-      description:
-        "Inspired by editorial design and minimalist typography, Forge creates resumes that feel clean, balanced, and professional.",
-    },
-    {
-      icon: ShieldCheck,
-      title: "ATS Friendly",
-      description:
-        "Modern formatting without compromising compatibility, ensuring your resume remains optimized for applicant tracking systems.",
-    },
-  ];
+export default async function AboutPage() {
+  const { userId } = await auth();
+  const isSignedIn = Boolean(userId);
 
   return (
-    <section className="border-t border-[#E5DDD3]  py-28">
-      <div className="mx-auto max-w-6xl px-8">
-        <div className="text-center">
-          <p className="text-xs uppercase tracking-[0.3em] text-[#8A837B]">
-            About Forge
-          </p>
+    <>
+      <Navbar />
+      <main className="mx-auto max-w-6xl px-4">
+        <AboutSection />
 
-          <h2 className="mt-6 font-serif text-5xl leading-tight text-[#1C1C1A]">
-            A Resume Builder Designed
-            <span className="italic font-normal"> With Purpose.</span>
-          </h2>
-
-          <p className="mx-auto mt-8 max-w-3xl text-lg leading-8 text-[#6A655F]">
-            Forge was created with a simple belief: great resumes shouldn&apos;t be
-            difficult to create. Instead of overwhelming users with endless
-            customization, Forge focuses on thoughtful design, simplicity, and
-            professional presentation—helping you showcase your skills with
-            confidence.
-          </p>
-        </div>
-
-        <div className="mt-20 grid gap-8 md:grid-cols-3">
-          {features.map((feature) => (
-            <div
-              key={feature.title}
-              className=" p-8 "
-            >
-              <feature.icon
-                className="mb-6 h-10 w-10 text-[#1C1C1A]"
-                strokeWidth={1.5}
-              />
-
-              <h3 className="font-serif text-2xl text-[#1C1C1A]">
-                {feature.title}
-              </h3>
-
-              <p className="mt-4 leading-7 text-[#6A655F]">
-                {feature.description}
-              </p>
+        <section className="border-t border-[#E5DDD3] py-20">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs uppercase tracking-[0.3em] text-[#8A837B]">
+              {isSignedIn ? "Your workspace is ready" : "Made for focused job applications"}
+            </p>
+            <h2 className="mt-6 font-serif text-4xl leading-tight text-[#1C1C1A] md:text-5xl">
+              {isSignedIn ? "Pick up where you left off." : "Simple to start. Easy to finish."}
+            </h2>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-[#6A655F]">
+              {isSignedIn
+                ? "Go to your dashboard to manage resumes, or open the editor to create a new version tailored to the role you want."
+                : "Create an account, add your details, and export a polished resume without getting lost in settings."}
+            </p>
+            <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+              <Link
+                href={isSignedIn ? "/resume" : "/sign-up"}
+                className="inline-flex items-center justify-center bg-[#1C1C1A] px-8 py-3 text-sm font-medium text-white transition hover:bg-[#33312E]"
+              >
+                {isSignedIn ? "Go to Dashboard" : "Create Free Account"}
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+              <Link
+                href={isSignedIn ? "/editor" : "/sign-in"}
+                className="inline-flex items-center justify-center border border-[#D8CEC2] bg-white px-8 py-3 text-sm font-medium text-[#1C1C1A] transition hover:bg-[#F7F3EE]"
+              >
+                {isSignedIn ? "Create New Resume" : "Sign In"}
+              </Link>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
+          </div>
+        </section>
+      </main>
+      <Footer isSignedIn={isSignedIn} />
+    </>
   );
 }
