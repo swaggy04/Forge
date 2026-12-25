@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   generateContent: vi.fn(),
   auth: vi.fn(),
+  enforceRateLimit: vi.fn(),
 }));
 
 vi.mock("@/lib/gemini", () => ({
@@ -17,6 +18,10 @@ vi.mock("@clerk/nextjs/server", () => ({
   auth: mocks.auth,
 }));
 
+vi.mock("@/lib/rate-limit", () => ({
+  enforceRateLimit: mocks.enforceRateLimit,
+}));
+
 import { generateProjectDescription, generateSummary, generateWorkExp } from "@/app/(main)/editor/forms/action";
 import type { GenerateSummaryValues } from "@/lib/validation";
 
@@ -24,6 +29,7 @@ describe("AI actions", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.auth.mockResolvedValue({ userId: "user-1" });
+    mocks.enforceRateLimit.mockResolvedValue({ ok: true, remaining: 9 });
   });
 
   it("rejects unauthenticated AI requests", async () => {
