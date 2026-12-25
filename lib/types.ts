@@ -10,8 +10,10 @@ export interface EditorFormProps {
 export const resumeDataInclude = {
   workExperiences: true,
   educations: true,
-  projects:true,
-  skills:true
+  projects: true,
+  skills: {
+    orderBy: { order: "asc" },
+  },
 } satisfies Prisma.ResumeInclude;
 
 export type ResumeServerData = Prisma.ResumeGetPayload<{
