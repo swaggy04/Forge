@@ -1,9 +1,18 @@
-import { SignIn } from '@clerk/nextjs'
+import { SignIn } from "@clerk/nextjs";
+import Link from "next/link";
 
 export default function Page() {
   return (
-    <div className='flex items-center justify-center mx-auto p-36'>
-      <SignIn />
-    </div>
-  )
+    <main className="min-h-screen bg-[#FCF9F5] px-4 py-16">
+      <div className="mx-auto flex max-w-5xl flex-col items-center">
+        <Link href="/" className="font-serif text-3xl text-[#1C1C1A]">
+          Forge
+        </Link>
+        <p className="mt-3 text-sm text-[#6A655F]">Welcome back. Sign in to manage your resumes.</p>
+        <div className="mt-10">
+          <SignIn />
+        </div>
+      </div>
+    </main>
+  );
 }

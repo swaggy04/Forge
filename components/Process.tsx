@@ -1,30 +1,29 @@
 const steps = [
   {
     number: "01",
-    title: "Add Your Information",
+    title: "Add your details",
     description:
-      "Enter your experience, education, projects, certifications, and skills.",
+      "Fill in your experience, education, projects, skills, and links with a simple step-by-step editor.",
   },
   {
     number: "02",
-    title: "Review Instantly",
+    title: "Refine in real time",
     description:
-      "Watch your resume update in real time as you make changes.",
+      "Preview every update instantly and use AI to polish summaries, bullets, and project descriptions.",
   },
   {
     number: "03",
-    title: "Export & Apply",
+    title: "Export and apply",
     description:
-      "Download a polished ATS-friendly resume and start applying confidently.",
+      "Download a clean, ATS-friendly PDF and tailor it for the next role.",
   },
 ];
 
 export default function Process() {
   return (
     <section className="border-t py-24">
-      <h2 className="font-serif text-5xl mb-16">
-        From Draft To Application
-      </h2>
+      <p className="text-xs uppercase tracking-[0.3em] text-neutral-500">How it works</p>
+      <h2 className="mb-16 mt-5 font-serif text-5xl text-[#1C1C1A]">From draft to application</h2>
 
       <div className="grid md:grid-cols-3 gap-12">
         {steps.map((step) => (
