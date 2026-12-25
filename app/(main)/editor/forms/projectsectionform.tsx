@@ -42,13 +42,13 @@ export default function ProjectForm({ resumeData, setResumeData }: EditorFormPro
     const { unsubscribe } = form.watch(async (values) => {
       const isValid = await form.trigger();
       if (!isValid) return;
-      setResumeData({
-        ...resumeData,
+      setResumeData((prev) => ({
+        ...prev,
         projects: values.projects?.filter((project) => project !== undefined) || [],
-      });
+      }));
     });
     return unsubscribe;
-  }, [form, resumeData, setResumeData]);
+  }, [form, setResumeData]);
 
   const { fields, append, remove, move } = useFieldArray({
     control: form.control,
