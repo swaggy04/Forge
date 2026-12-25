@@ -40,6 +40,9 @@ export default function PersonalInfoForm({
       country: resumeData.country || "",
       email: resumeData.email || "",
       phone: resumeData.phone || "",
+      linkedin: resumeData.linkedin || "",
+      github: resumeData.github || "",
+      website: resumeData.website || "",
     },
   });
 
@@ -307,6 +310,66 @@ export default function PersonalInfoForm({
                 )}
               />
             </div>
+
+            {/* LINKS */}
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <FormField
+                control={form.control}
+                name="linkedin"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>LinkedIn URL</FormLabel>
+                    <FormControl>
+                      <Input
+                        {...field}
+                        className={inputStyles}
+                        placeholder="https://linkedin.com/in/username"
+                        value={(field.value as string | undefined) ?? ""}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="github"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>GitHub URL</FormLabel>
+                    <FormControl>
+                      <Input
+                        {...field}
+                        className={inputStyles}
+                        placeholder="https://github.com/username"
+                        value={(field.value as string | undefined) ?? ""}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <FormField
+              control={form.control}
+              name="website"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Portfolio / Website</FormLabel>
+                  <FormControl>
+                    <Input
+                      {...field}
+                      className={inputStyles}
+                      placeholder="https://yourwebsite.com"
+                      value={(field.value as string | undefined) ?? ""}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
           </div>
         </Form>

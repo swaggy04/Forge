@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  educationSchema,
   generateProjectSecSchema,
   generateSummarySchema,
   generateWorkExpSchema,
@@ -41,5 +42,28 @@ describe("validation schemas", () => {
       skills: [{ name: "React", category: "FRONTEND" }],
     });
     expect(result.success).toBe(true);
+  });
+
+  it("accepts education years and location", () => {
+    const result = educationSchema.safeParse({
+      educations: [
+        {
+          degree: "B.Tech",
+          school: "University",
+          city: "Bhubaneswar",
+          state: "Odisha",
+          startDate: "2021",
+          endDate: "2025",
+        },
+      ],
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it("rejects non-year education dates", () => {
+    const result = educationSchema.safeParse({
+      educations: [{ degree: "B.Tech", startDate: "2021-05-01", endDate: "25" }],
+    });
+    expect(result.success).toBe(false);
   });
 });
