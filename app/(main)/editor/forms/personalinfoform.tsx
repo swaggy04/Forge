@@ -60,19 +60,19 @@ export default function PersonalInfoForm({
   const photoInputRef = useRef<HTMLInputElement>(null);
 
   const inputStyles =
-    "h-11 rounded-xl border-slate-200 bg-white transition-all focus:border-slate-900 focus:ring-2 focus:ring-slate-200";
+    "h-11 rounded-xl border-[#E5DDD3] bg-white transition-all focus:border-[#1C1C1A] focus:ring-2 focus:ring-[#E5DDD3]";
 
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+      <div className="rounded-3xl border border-[#E5DDD3] bg-white p-8 shadow-sm">
 
         {/* Header */}
         <div className="mb-8 text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900">
+          <h2 className="text-3xl font-bold tracking-tight text-[#1C1C1A]">
             Personal Information
           </h2>
 
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-[#6A655F]">
             Add your personal details to build your resume.
           </p>
         </div>

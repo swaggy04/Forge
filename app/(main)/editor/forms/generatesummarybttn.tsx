@@ -47,12 +47,12 @@ export default function GenerateSummaryButton({
       className="
         h-11
         rounded-xl
-        border-slate-200
+        border-[#E5DDD3]
         bg-white
         px-4
         shadow-sm
         hover:bg-slate-50
-        hover:border-slate-300
+        hover:border-[#D8CEC2]
         transition-all
       "
     >

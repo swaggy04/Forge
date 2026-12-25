@@ -40,14 +40,14 @@ export default function SummaryForm({
 
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+      <div className="rounded-3xl border border-[#E5DDD3] bg-white p-8 shadow-sm">
 
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-3xl font-bold tracking-tight text-[#1C1C1A]">
             Professional Summary
           </h1>
 
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-[#6A655F]">
             Create a compelling introduction that highlights your
             experience, strengths, and career goals.
           </p>
@@ -84,7 +84,7 @@ export default function SummaryForm({
                         w-full
                         rounded-2xl
                         border
-                        border-slate-200
+                        border-[#E5DDD3]
                         bg-slate-50
                         p-4
                         text-sm
@@ -95,7 +95,7 @@ export default function SummaryForm({
                         focus:border-slate-400
                         focus:bg-white
                         focus:ring-2
-                        focus:ring-slate-200
+                        focus:ring-[#E5DDD3]
                       "
                     />
                   </FormControl>

@@ -87,7 +87,7 @@ export default function EducationForm({
 
   return (
     <div className="mx-auto max-w-3xl">
-  <div className="rounded-3xl border bg-white/80 backdrop-blur-sm p-8 shadow-sm">
+  <div className="rounded-3xl border bg-[#FFFEFD] p-8 shadow-sm">
       <div className="space-y-1.5 text-center">
         <h1 className="text-2xl font-bold">Education</h1>
         <p className="text-muted-foreground text-sm">

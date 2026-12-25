@@ -38,12 +38,12 @@ export default function GenerateProjectSecButton({ onGeneratedDescription ,title
         onClick={() => setShowInputDialog(true)}
         className="
           rounded-xl
-          border-slate-200
+          border-[#E5DDD3]
           bg-white
-          text-slate-700
+          text-[#44423E]
           shadow-sm
           hover:bg-slate-50
-          hover:border-slate-300
+          hover:border-[#D8CEC2]
           hover:shadow-md
           transition-all
         "
@@ -109,7 +109,7 @@ function InputDialog({ open, onOpenChange, onGeneratedDescription }: InputDialog
           overflow-hidden
           rounded-2xl
           border
-          border-slate-200
+          border-[#E5DDD3]
           bg-white
           shadow-xl
         "
@@ -129,7 +129,7 @@ function InputDialog({ open, onOpenChange, onGeneratedDescription }: InputDialog
             AI Project Description Generator
           </DialogTitle>
 
-          <DialogDescription className="mt-2 text-sm text-slate-500">
+          <DialogDescription className="mt-2 text-sm text-[#6A655F]">
             Enter your project details and let AI generate professional ATS-friendly resume bullet points.
           </DialogDescription>
         </DialogHeader>
@@ -150,7 +150,7 @@ function InputDialog({ open, onOpenChange, onGeneratedDescription }: InputDialog
                       className="
             h-11
             rounded-xl
-            border-slate-200
+            border-[#E5DDD3]
             bg-slate-50
             focus:bg-white
           "
@@ -175,7 +175,7 @@ function InputDialog({ open, onOpenChange, onGeneratedDescription }: InputDialog
                       className="
             h-11
             rounded-xl
-            border-slate-200
+            border-[#E5DDD3]
             bg-slate-50
             focus:bg-white
           "

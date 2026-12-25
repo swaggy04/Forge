@@ -79,10 +79,10 @@ export default function SkillForm({ resumeData, setResumeData }: EditorFormProps
 
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+      <div className="rounded-3xl border border-[#E5DDD3] bg-white p-8 shadow-sm">
         <div className="mb-8 text-center">
           <h1 className="text-3xl font-bold">Skills</h1>
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-[#6A655F]">
             Add and categorize your skills. Drag items to reorder them.
           </p>
         </div>
@@ -143,14 +143,14 @@ function SkillItem({ id, index, form, remove }: SkillItemProps) {
       style={{ transform: CSS.Transform.toString(transform), transition }}
       className={cn(
         "rounded-xl border bg-white p-5 space-y-4 transition-all",
-        isDragging && "relative z-50 cursor-grabbing border-slate-300 shadow-2xl",
+        isDragging && "relative z-50 cursor-grabbing border-[#D8CEC2] shadow-2xl",
       )}
     >
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-medium text-slate-700">Skill {index + 1}</p>
+        <p className="text-sm font-medium text-[#44423E]">Skill {index + 1}</p>
         <button
           type="button"
-          className="cursor-grab touch-none text-slate-400 hover:text-slate-700"
+          className="cursor-grab touch-none text-[#8A837B] hover:text-[#44423E]"
           {...attributes}
           {...listeners}
           aria-label={`Drag skill ${index + 1}`}
